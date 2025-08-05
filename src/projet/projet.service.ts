@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException, Inject } from '@nestjs/common';
 import { CreateProjetDto } from './dto/create-projet.dto';
 import { UpdateProjetDto } from './dto/update-projet.dto';
-import type { IProjetRepository } from './interfaces/projet-repository.interface';
+import type { IProjetRepository } from './repositories/projet.repository';
 import { Projet } from './entities/projet.entity';
 import { PROJET_REPOSITORY_TOKEN } from './projet.module';
 

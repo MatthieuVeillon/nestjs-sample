@@ -1,6 +1,6 @@
-export class Projet {
-  id: number = 0;
-  nom: string = '';
+export interface Projet {
+  id: number;
+  nom: string;
   description?: string;
-  dateCreation: Date = new Date();
+  dateCreation: Date;
 }

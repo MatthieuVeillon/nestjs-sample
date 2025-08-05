@@ -2,7 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { CreateProjetDto } from '../dto/create-projet.dto';
 import { UpdateProjetDto } from '../dto/update-projet.dto';
 import { Projet } from '../entities/projet.entity';
-import { IProjetRepository } from '../interfaces/projet-repository.interface';
+
+export interface IProjetRepository {
+  create(createProjetDto: CreateProjetDto): Promise<Projet>;
+  findAll(): Promise<Projet[]>;
+  findOne(id: number): Promise<Projet | null>;
+  update(id: number, updateProjetDto: UpdateProjetDto): Promise<Projet | null>;
+  remove(id: number): Promise<boolean>;
+}
 
 @Injectable()
 export class ProjetRepository implements IProjetRepository {
@@ -10,10 +17,12 @@ export class ProjetRepository implements IProjetRepository {
   private currentId = 1;
 
   create(createProjetDto: CreateProjetDto): Promise<Projet> {
-    const projet = new Projet();
-    projet.id = this.currentId++;
-    projet.nom = createProjetDto.nom as string;
-    projet.description = createProjetDto.description as string;
+    const projet: Projet = {
+      id: this.currentId++,
+      nom: createProjetDto.nom,
+      description: createProjetDto.description,
+      dateCreation: new Date(),
+    };
 
     this.projets.push(projet);
     return Promise.resolve(projet);
