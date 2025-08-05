@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { CreateProjetDto } from '../dto/create-projet.dto';
-import { UpdateProjetDto } from '../dto/update-projet.dto';
-import { Projet } from '../entities/projet.entity';
+import { Projet } from './projet.model';
+import { CreateProjetDto, UpdateProjetDto } from './projet.dto';
 
 export interface IProjetRepository {
   create(createProjetDto: CreateProjetDto): Promise<Projet>;

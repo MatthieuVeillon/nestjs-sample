@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ProjetService } from './projet.service';
 import { ProjetController } from './projet.controller';
-import { ProjetRepository } from './repositories/projet.repository';
+import { ProjetRepository } from './projet.repository';
 
 // Token pour l'injection de dépendance
 export const PROJET_REPOSITORY_TOKEN = 'IProjetRepository';

@@ -1,13 +1,28 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UsePipes,
+} from '@nestjs/common';
 import { ProjetService } from './projet.service';
-import { CreateProjetDto } from './dto/create-projet.dto';
-import { UpdateProjetDto } from './dto/update-projet.dto';
+import { ZodValidationPipe } from '../pipes/zod-validation.pipe';
+import {
+  type CreateProjetDto,
+  createProjetSchema,
+  type UpdateProjetDto,
+  updateProjetSchema,
+} from './projet.dto';
 
 @Controller('projet')
 export class ProjetController {
   constructor(private readonly projetService: ProjetService) {}
 
   @Post()
+  @UsePipes(new ZodValidationPipe(createProjetSchema))
   create(@Body() createProjetDto: CreateProjetDto) {
     return this.projetService.create(createProjetDto);
   }
@@ -23,6 +38,7 @@ export class ProjetController {
   }
 
   @Patch(':id')
+  @UsePipes(new ZodValidationPipe(updateProjetSchema))
   update(@Param('id') id: string, @Body() updateProjetDto: UpdateProjetDto) {
     return this.projetService.update(+id, updateProjetDto);
   }
